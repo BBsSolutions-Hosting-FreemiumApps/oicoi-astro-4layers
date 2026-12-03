@@ -19,11 +19,11 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - `scripts/test/validators.test.mjs`: e2e-naalden synchroon met de nieuwe STATUS-waarden.
 - `docs/index.html` (rij A + nieuwe rij C-astro, sync-zin), `variant-a-static/README.md` en `variant-c-astro/README.md` (readme-sync).
 ### Verificatie
-- Variant A: build uit main 5b9c4c3, preview-deployment e5ceba7c; healthcheck pass: 7/7 routes HTTP 200, byte-identiek (md5), `X-Robots-Tag: noindex, nofollow`. Variant C-astro: dist identiek gebouwd en getest in CI (zelfde build als de verify-stap), preview-deploy en healthcheck volgen in de statuscommit.
+- Variant A: build uit main 5b9c4c3, preview-deployment e5ceba7c; healthcheck pass: 7/7 routes HTTP 200, byte-identiek (md5), `X-Robots-Tag: noindex, nofollow`. Variant C-astro: dist gebouwd en getest in CI (zelfde build als de verify-stap), preview-deployment f8327559; healthcheck pass: 6/6 routes HTTP 200, byte-identiek (md5), `X-Robots-Tag: noindex, nofollow`. CI Validate groen op de Fase 4-commit (6a8fc24), inclusief de dist-publicatie-job.
 ### Sync-status naar varianten
 - [x] Variant A (Statisch / SSG) — staging-geverifieerd (preview-deploy + healthcheck pass; geen basis-0-wijziging)
 - [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
-- [ ] Variant C (Framework) — `variant-c-astro`: dist-publicatie via CI + preview-deploy; afvinken volgt in de statuscommit na de healthcheck
+- [x] Variant C (Framework) — `variant-c-astro`: staging-geverifieerd (CI-bouw + dist-publicatie groen; preview-deployment f8327559; healthcheck pass: 6/6 routes HTTP 200, byte-identiek, `X-Robots-Tag: noindex, nofollow`)
 
 ## [2026-12-03] - Fase 3 CI-fix: Astro `inlineStylesheets: 'never'` (deterministische CSS-output)
 ### auteur

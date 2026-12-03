@@ -43,7 +43,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.oicoi.example` (DNS-neutrale placeholder — in te vullen bij echte provisioning)
 - **Actieve LIVE-variant:** geen (klantkopie) — kies A, B of C bij de eerste livegang
 - **Laatste sync met Basis 0:** 3-12-2026, Fase 2 content-integratie 330127d (OiCoi-content en -palet) — Variant A synchroon; B en C: n.v.t. (standby)
-- **Variant C-astro (C2, standby):** Astro-implementatie in `/variant-c-astro/` — zie de extra rij in de tabel hieronder; geen livegang, wel een staging/preview-deploy (noindex; zie `CHANGELOG.md`).
+- **Variant C-astro (C2, standby):** Astro-implementatie in `/variant-c-astro/` — zie de extra rij in de tabel hieronder; geen livegang, wel een staging/preview-deploy (preview-deployment f8327559; noindex; zie `CHANGELOG.md`).
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
