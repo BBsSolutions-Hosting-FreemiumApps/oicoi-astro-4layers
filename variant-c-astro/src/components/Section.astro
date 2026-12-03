@@ -1,0 +1,41 @@
+---
+import { cta } from '../lib/content.mjs';
+
+const { section } = Astro.props;
+
+// Onbekende ctaKey → fail-fast bij de build (geen stille fallback), zelfde regel als Variant A.
+let heroCta = null;
+if (section.type === 'hero') {
+  heroCta = cta[section.ctaKey];
+  if (!heroCta) throw new Error(`onbekende ctaKey "${section.ctaKey}" in sectie hero — voeg de cta toe aan cta in pages.json (of kies een bestaande key)`);
+}
+---
+{section.type === 'hero' && (
+  <section class="hero">
+    <h1>{section.heading}</h1>
+    <p>{section.subheading}</p>
+    <a class="cta" href={heroCta.href}>{heroCta.label}</a>
+  </section>
+)}
+{section.type === 'highlights' && (
+  <section class="highlights">
+    <h2>{section.heading}</h2>
+    <ul>
+      {section.items.map((item) => (
+        <li><h3>{item.title}</h3><p>{item.body}</p></li>
+      ))}
+    </ul>
+  </section>
+)}
+{section.type === 'page-header' && (
+  <section class="page-header">
+    <h1>{section.heading}</h1>
+    <p>{section.subheading}</p>
+  </section>
+)}
+{section.type === 'contact-block' && (
+  <section class="contact-block">
+    <h2>{section.heading}</h2>
+    <p>{section.body}</p>
+  </section>
+)}
