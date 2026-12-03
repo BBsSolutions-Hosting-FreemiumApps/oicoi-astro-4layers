@@ -54,3 +54,36 @@ jobs:
 
       - name: 1-Live-regel, frontmatter-tabel-sync, DNS-neutrale placeholders
         run: node scripts/validate-governance.mjs
+
+  astro-dist-preview:
+    name: Variant C-astro dist naar preview-branch (staging-preview, geen livegang)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Astro build (zelfde build als de verify-stap in de validate-job)
+        working-directory: variant-c-astro
+        run: |
+          npm install --no-fund --no-audit
+          npm run build
+
+      - name: _headers toevoegen (staging = noindex) en publiceren naar preview-astro-dist
+        working-directory: variant-c-astro
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist/_headers
+          cd dist
+          git init -q -b preview-astro-dist
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "Astro dist van ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" preview-astro-dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
