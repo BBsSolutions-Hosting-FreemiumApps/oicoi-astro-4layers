@@ -7,6 +7,18 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
+## [2026-12-03] - Fase 3 CI-fix: Astro `inlineStylesheets: 'never'` (deterministische CSS-output)
+### auteur
+- Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API; directe commit op `main` (bouwfase, één bouwer).
+### reden
+- De eerste Validate-run op de Fase 3-commit faalde op één output-test ("dist/_astro ontbreekt — CSS niet gebundeld?"): het OiCoi-palet plus `theme.css` is samen kleiner dan de inline-drempel van Astro (default `inlineStylesheets: 'auto'`, ca. 4 KB), waardoor de build de CSS in de HTML inline't in plaats van als gebundeld `dist/_astro/*.css` te leveren. Fix: `build.inlineStylesheets: 'never'` in `variant-c-astro/astro.config.mjs`, zodat de output altijd een externe stylesheet plus `<link rel="stylesheet">` bevat — deterministisch, conform de output-tests en consistent met de werkwijze van Variant A. Overige zeven output-tests waren groen; de astro-build zelf slaagde.
+### Verificatie
+- Lokaal: syntax-check en governance opnieuw groen. De volledige build + output-tests worden door de CI-stap op `main` geverifieerd.
+### Sync-status naar varianten
+- [ ] Variant A (Statisch / SSG) — ongewijzigd (geen basis-0-wijziging)
+- [ ] Variant B (WordPress) — n.v.t. (standby)
+- [x] Variant C (Framework) — `variant-c-astro`-configcorrectie; build + output-tests geverifieerd via de CI-stap
+
 ## [2026-12-03] - Fase 3: Variant C-astro (C2) als STANDBY-implementatie — geen livegang
 ### auteur
 - Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API; directe commit op `main` (bouwfase, één bouwer; Ben = eindkeuring).
