@@ -7,21 +7,6 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
-## [2026-12-03] - Fase 2: OiCoi-content en -palet overgenomen uit oicoi-4layers in Basis 0
-### auteur
-- Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API; directe commit op `main` (bouwfase, één bouwer).
-### reden
-- Fase 2 uit de vaste werkwijze: de oude OiCoi-content als Basis 0 (Bens keuze). De teksten, paginestructuur (vijf pagina's: /, /diensten, /over-ons, /contact, /privacy) en sectietypes (hero, highlights, page-header, contact-block) komen 1-op-1 uit de eerste klantkopie `oicoi-4layers` (read-only gebruikt); het donkere studio-palet (ink/paper met brass-accent) is in `basis-0/tokens/tokens.json` overgenomen en `tokens.css` is met de actuele repo-generator opnieuw gegenereerd (tokens.json is de enige bron). De template-placeholder-content wordt hiermee vervangen.
-### Toegevoegd
-- `basis-0/content/pages.json`: alle vijf pagina's met de OiCoi-content (hero met cta via de globale cta-whitelist, highlights, page-header, contact-block), navigatie en cta's uit `oicoi-4layers`.
-- `basis-0/tokens/tokens.json` + `basis-0/tokens/tokens.css`: OiCoi-palet overgenomen uit `oicoi-4layers`; `tokens.css` geregenereerd met `scripts/generate-tokens-css.mjs` (drift-check op naam plus waarde slaagt).
-### Verificatie
-- Lokaal volledig groen vóór de push: `validate-content.mjs` (8 checks), `generate-tokens-css.mjs --check`, `validate-governance.mjs` (4 checks), 49/49 variant-a-tests, build-smoke (5 pagina's, noindex actief), 22/22 scripts-tests. De ajv-schema-check draait in de CI-gate.
-### Sync-status naar varianten
-- [ ] Variant A (Statisch / SSG) — bronwijziging (content-only; renderer/thema/allowlist ongewijzigd) — afvinken volgt in de statuscommit
-- [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
-- [ ] Variant C (Framework) — n.v.t. (standby; geen basis-0-sync deze ronde)
-
 ## [2026-12-03] - Klantkopie aangemaakt: OiCoi (herkomst: agency-starter-4layers)
 ### auteur
 - Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API.

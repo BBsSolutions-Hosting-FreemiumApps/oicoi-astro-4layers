@@ -17,9 +17,9 @@ variants:
   a:
     status: standby                     # standby | live
     preview_url: "https://a.oicoi.example"
-    basis0_commit: null                 # nog geen basis-0-wijziging na de klantkopie-aanmaak
-    deploy_commit: null                 # nog geen preview-deploy in deze klantkopie
-    test_status: null
+    basis0_commit: "330127d4a73db0f4d8456a1cbda8c7e247a929d9"   # Fase 2 content-integratie op main; Variant A synchroon
+    deploy_commit: "n.v.t. (nog geen preview-deploy)"  # in deze klantkopie draait nog geen preview-deploy
+    test_status: "pass 2026-12-03 (Fase 2) — lokaal volledig groen (validate-content, tokens --check, governance, 49/49 variant-a-tests, build-smoke, 22/22 scripts-tests); ajv-schema-check in CI"
   b:
     status: standby
     preview_url: "https://staging.oicoi.example"
@@ -42,7 +42,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.oicoi.example` (DNS-neutrale placeholder — in te vullen bij echte provisioning)
 - **Actieve LIVE-variant:** geen (klantkopie) — kies A, B of C bij de eerste livegang
-- **Laatste sync met Basis 0:** n.v.t. (klantkopie net aangemaakt; sync-historie start bij de eerste basis-0-wijziging)
+- **Laatste sync met Basis 0:** 3-12-2026, Fase 2 content-integratie 330127d (OiCoi-content en -palet) — Variant A synchroon; B en C: n.v.t. (standby)
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
