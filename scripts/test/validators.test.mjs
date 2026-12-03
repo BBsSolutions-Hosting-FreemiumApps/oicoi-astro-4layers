@@ -278,7 +278,7 @@ test('e2e validate-content: drift op naam+waarde — verdwenen variabele met dub
 
 test('e2e validate-governance: standby preview_url exact = hoofddomein → exit 1; substring-variant → géén fout (exacte compare)', () => {
   const dirExact = makeFixture((d) => {
-    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://a.oicoi.example"', 'preview_url: "https://www.oicoi.example"'));
+    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://oicoi-astro-4layers.pages.dev"', 'preview_url: "https://www.oicoi.example"'));
   });
   try {
     const r = runScript(dirExact, 'validate-governance.mjs');
@@ -288,7 +288,7 @@ test('e2e validate-governance: standby preview_url exact = hoofddomein → exit 
     rmSync(dirExact, { recursive: true, force: true });
   }
   const dirSub = makeFixture((d) => {
-    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://a.oicoi.example"', 'preview_url: "https://www.oicoi.example.evil.example"'));
+    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://oicoi-astro-4layers.pages.dev"', 'preview_url: "https://www.oicoi.example.evil.example"'));
   });
   try {
     const r = runScript(dirSub, 'validate-governance.mjs');
@@ -300,7 +300,7 @@ test('e2e validate-governance: standby preview_url exact = hoofddomein → exit 
 
 test('e2e validate-governance: STANDBY-rij in de tabel met hoofddomein als URL → exit 1', () => {
   const dir = makeFixture((d) => {
-    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('`https://a.oicoi.example` (staging/preview-placeholder)', '`https://www.oicoi.example` (staging/preview-placeholder)'));
+    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('`https://oicoi-astro-4layers.pages.dev` (staging/preview, noindex — geen livegang)', '`https://www.oicoi.example` (staging/preview, noindex — geen livegang)'));
   });
   try {
     const r = runScript(dir, 'validate-governance.mjs');

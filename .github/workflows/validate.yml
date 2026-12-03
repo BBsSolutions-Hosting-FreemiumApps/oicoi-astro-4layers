@@ -85,7 +85,7 @@ jobs:
           git init -q -b preview-astro-dist
           git add -A
           git commit -q -m "Astro dist van ${GITHUB_SHA}"
-          git push -q --force "https://${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" preview-astro-dist
+          git push -q --force "https://${GITHUB_TOKEN}:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" preview-astro-dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GIT_AUTHOR_NAME: github-actions

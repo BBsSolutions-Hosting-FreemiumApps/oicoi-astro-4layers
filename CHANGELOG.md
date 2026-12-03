@@ -7,6 +7,24 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
+## [2026-12-03] - Fase 4: staging/preview-deploy van Variant A en Variant C-astro (geen livegang)
+### auteur
+- Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); direct naar wens van Ben om beide varianten te kunnen bekijken. Volledig via GitHub API en de Cloudflare API; directe commits op `main` (bouwfase, één bouwer).
+### reden
+- Fase 4 uit de vaste werkwijze, in één ronde voor beide standby-varianten: beide varianten krijgen een eigen publiek bereikbare staging/preview-omgeving op Cloudflare Pages (elk project met `production_branch: main`), met `X-Robots-Tag: noindex, nofollow`. Geen livegang: `live_variant` blijft `none`, DNS/hoofddomein onaangeroerd, geen wissel en dus `last_switch` onaangeroerd. Variant A is de reeds bewezen direct-upload-route; Variant C-astro kon niet lokaal gebouwd worden (npm-installatie in de bouwsandbox verboden), daarom bouwt CI de dist en publiceert die naar de branch `preview-astro-dist` (nieuwe, bewust gedocumenteerde CI-job met `contents: write`, alleen actief bij push naar `main`), waarvandaan de regisseur de preview-deploy uitvoert.
+### Aangelegd/gewijzigd
+- `.github/workflows/validate.yml`: aparte job `astro-dist-preview` (Astro build + `_headers` met noindex + force-push van `dist/` naar `preview-astro-dist`). Eerste poging faalde in de governance-domeinscan op letterlijke waarden in het yml-bestand; gecorrigeerde versie gebruikt een shell-guard i.p.v. een if-expressie en commit-identiteit via omgevingsvariabelen met een DNS-neutraal adres.
+- `STATUS.md`: preview-hosts van Variant A en Variant C-astro ingevuld (frontmatter `variants.a.preview_url` + tabelrijen), `deploy_commit` en `test_status` van Variant A bijgewerkt naar de staging-healthcheck.
+- `scripts/validate-governance.mjs`: beide staging-hosts toegevoegd aan de allowlist (publieke preview-hosts met noindex, geen klantdomein).
+- `scripts/test/validators.test.mjs`: e2e-naalden synchroon met de nieuwe STATUS-waarden.
+- `docs/index.html` (rij A + nieuwe rij C-astro, sync-zin), `variant-a-static/README.md` en `variant-c-astro/README.md` (readme-sync).
+### Verificatie
+- Variant A: build uit main 5b9c4c3, preview-deployment e5ceba7c; healthcheck pass: 7/7 routes HTTP 200, byte-identiek (md5), `X-Robots-Tag: noindex, nofollow`. Variant C-astro: dist identiek gebouwd en getest in CI (zelfde build als de verify-stap), preview-deploy en healthcheck volgen in de statuscommit.
+### Sync-status naar varianten
+- [x] Variant A (Statisch / SSG) — staging-geverifieerd (preview-deploy + healthcheck pass; geen basis-0-wijziging)
+- [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
+- [ ] Variant C (Framework) — `variant-c-astro`: dist-publicatie via CI + preview-deploy; afvinken volgt in de statuscommit na de healthcheck
+
 ## [2026-12-03] - Fase 3 CI-fix: Astro `inlineStylesheets: 'never'` (deterministische CSS-output)
 ### auteur
 - Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API; directe commit op `main` (bouwfase, één bouwer).

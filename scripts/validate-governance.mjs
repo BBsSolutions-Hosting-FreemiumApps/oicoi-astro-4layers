@@ -176,6 +176,10 @@ if (isMain) {
     'json-schema.org', 'devin.ai', 'www.w3.org', 'w3.org', 'ietf.org', 'rfc-editor.org',
     'github.com',  // infrastructuur-host (klikbare GitHub-verwijzingen in docs/; geen klantdomein)
     'localhost',   // lokale preview-server (serve.mjs)
+    // Staging/preview-hosts van Cloudflare Pages (Fase 4, 3-12-2026): publiek bereikbare
+    // preview-omgevingen met noindex — géén klantdomein, géén livegang (zie STATUS.md).
+    'oicoi-astro-4layers.pages.dev',
+    'oicoi-astro-4layers-c2.pages.dev',
   ]);
   // CHANGELOG-vrijstelling BEWUST BEPERKT (gedocumenteerd): het log documenteert historisch
   // (Ronde 1) welke placeholder-domeinen zijn vervangen — alléén die vier historische namen

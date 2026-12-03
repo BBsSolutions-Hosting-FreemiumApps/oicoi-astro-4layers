@@ -1,6 +1,6 @@
 # Variant C-astro (C2) — Astro, static output — STANDBY
 
-**Status:** `STANDBY` — geen livegang, geen preview-deploy (zie `STATUS.md` en `CHANGELOG.md`).
+**Status:** `STANDBY` — geen livegang; staging/preview-deploy op de host in `STATUS.md` (Cloudflare Pages, `X-Robots-Tag: noindex, nofollow`). De dist voor de preview wordt door CI naar de branch `preview-astro-dist` gepubliceerd (zelfde build als de verify-stap).
 
 Astro-implementatie van Variant C (C2 uit `AGENTS.md` sectie 1) als standby naast `variant-c-app/`. De site wordt volledig statisch gebouwd bij `astro build`; er is **geen client-side JS**.
 

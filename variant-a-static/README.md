@@ -13,7 +13,7 @@ Deze variant is een statische, light-weight opzet: een **dependency-vrije Node-r
 1. **Synchronisatie:** Haal altijd de nieuwste versie van `tokens.json`/`tokens.css` en `pages.json` op voordat je wijzigingen doorvoert.
 2. **Lokale ontwikkeling:** `node src/serve.mjs` (lokale preview-server) of `node src/build.mjs` gevolgd door een statische server over `dist/`. De build is **default een preview-build** (noindex via meta én `_headers`); `node src/build.mjs --production` bouwt de productie-versie (géén noindex-meta, géén `_headers`, indexeerbaar). `node src/serve.mjs` is fail-safe: alleen een expliciete `NODE_ENV=production` is productie — bij ontbrekende `NODE_ENV` gedraagt de server zich als preview (noindex).
 3. **Testen:** Controleer op desktop/mobiel: layout, links, formulieren en console-fouten.
-4. **Deploy:** Na goedkeuring wordt de build gepusht naar `https://a.oicoi.example` (preview-placeholder, DNS-neutraal) met `X-Robots-Tag: noindex, nofollow` op de preview-omgeving.
+4. **Deploy:** Na goedkeuring wordt de build gepusht naar de staging/preview-host in `STATUS.md` (Cloudflare Pages, `X-Robots-Tag: noindex, nofollow`; huidige preview-deploy: `https://oicoi-astro-4layers.pages.dev`).
 5. **Live-wissel (status altijd vóór DNS):** bij een wissel naar deze variant eerst `STATUS.md` bijwerken in één statuscommit — oude variant op `STANDBY` én deze variant op `LIVE`, atomair — en pas daarna DNS/routing muteren; daarna verificatie op live en rollback (DNS én status terug) bij falen. Zie het wissel-overzicht in `STATUS.md`.
 
 ## Preview & debug (publieke pagina's)

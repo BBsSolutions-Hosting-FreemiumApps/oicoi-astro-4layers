@@ -16,10 +16,10 @@ last_switch:                            # verplicht in te vullen bij elke live-w
 variants:
   a:
     status: standby                     # standby | live
-    preview_url: "https://a.oicoi.example"
+    preview_url: "https://oicoi-astro-4layers.pages.dev"   # staging/preview (noindex via X-Robots-Tag), géén livegang
     basis0_commit: "330127d4a73db0f4d8456a1cbda8c7e247a929d9"   # Fase 2 content-integratie op main; Variant A synchroon
-    deploy_commit: "n.v.t. (nog geen preview-deploy)"  # in deze klantkopie draait nog geen preview-deploy
-    test_status: "pass 2026-12-03 (Fase 2) — lokaal volledig groen (validate-content, tokens --check, governance, 49/49 variant-a-tests, build-smoke, 22/22 scripts-tests); ajv-schema-check in CI"
+    deploy_commit: "5b9c4c3"   # preview-deployment e5ceba7c (Cloudflare Pages, main 5b9c4c3, noindex)
+    test_status: "pass 2026-12-03 (Fase 4 staging) — CI Validate groen op main; staging-healthcheck pass: 7/7 routes HTTP 200, byte-identiek (md5), X-Robots-Tag noindex actief"
   b:
     status: standby
     preview_url: "https://staging.oicoi.example"
@@ -43,15 +43,15 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.oicoi.example` (DNS-neutrale placeholder — in te vullen bij echte provisioning)
 - **Actieve LIVE-variant:** geen (klantkopie) — kies A, B of C bij de eerste livegang
 - **Laatste sync met Basis 0:** 3-12-2026, Fase 2 content-integratie 330127d (OiCoi-content en -palet) — Variant A synchroon; B en C: n.v.t. (standby)
-- **Variant C-astro (C2, standby):** Astro-implementatie in `/variant-c-astro/` — zie de extra rij in de tabel hieronder; geen livegang, geen preview-deploy (zie `CHANGELOG.md`).
+- **Variant C-astro (C2, standby):** Astro-implementatie in `/variant-c-astro/` — zie de extra rij in de tabel hieronder; geen livegang, wel een staging/preview-deploy (noindex; zie `CHANGELOG.md`).
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
 | **Basis 0** | Figma + Tokens + Content | `BRON` | `/basis-0/` (intern) |
-| **Variant A** | Statisch / SSG (geen framework, geen server) | `STANDBY` | `https://a.oicoi.example` (staging/preview-placeholder) |
+| **Variant A** | Statisch / SSG (geen framework, geen server) | `STANDBY` | `https://oicoi-astro-4layers.pages.dev` (staging/preview, noindex — geen livegang) |
 | **Variant B** | WordPress + CrocoBuilder | `STANDBY` | `https://staging.oicoi.example` (staging-placeholder — het hoofddomein is bestemming, geen actieve status) |
 | **Variant C** | Framework (Next.js / Astro) | `STANDBY` | `https://c.oicoi.example` (staging/preview-placeholder) |
-| **Variant C-astro** | Astro (C2, static output) — implementatie in `/variant-c-astro/` | `STANDBY` | `https://c-astro.oicoi.example` (staging/preview-placeholder; nog niet gedeployed) |
+| **Variant C-astro** | Astro (C2, static output) — implementatie in `/variant-c-astro/` | `STANDBY` | `https://oicoi-astro-4layers-c2.pages.dev` (staging/preview, noindex — geen livegang) |
 
 ## Kort wissel-overzicht (maximaal 1 variant LIVE — status altijd vóór DNS)
 1. Controleer of de doelvariant synchroon loopt met `basis-0/` en `CHANGELOG.md`: `synchroon` = `variants.<id>.basis0_commit` is ingevuld en gelijk aan de commit van de doorgevoerde basis-0-wijziging, én er staat geen open sync-vinkje (`[ ]`) voor die variant in `CHANGELOG.md`.
