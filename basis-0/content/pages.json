@@ -11,20 +11,41 @@
   },
   "navigation": {
     "header": [
-      { "label": "Home", "slug": "/" },
-      { "label": "Diensten", "slug": "/diensten" },
-      { "label": "Over ons", "slug": "/over-ons" },
-      { "label": "Contact", "slug": "/contact" }
+      {
+        "label": "Home",
+        "slug": "/"
+      },
+      {
+        "label": "Diensten",
+        "slug": "/diensten"
+      },
+      {
+        "label": "Over ons",
+        "slug": "/over-ons"
+      },
+      {
+        "label": "Contact",
+        "slug": "/contact"
+      }
     ],
     "footer": [
-      { "label": "Diensten", "slug": "/diensten" },
-      { "label": "Contact", "slug": "/contact" },
-      { "label": "Privacy", "slug": "/privacy" }
+      {
+        "label": "Diensten",
+        "slug": "/diensten"
+      },
+      {
+        "label": "Contact",
+        "slug": "/contact"
+      },
+      {
+        "label": "Privacy",
+        "slug": "/privacy"
+      }
     ]
   },
   "cta": {
     "primary": {
-      "label": "Plan een kennismaking",
+      "label": "Start een project",
       "href": "/contact"
     },
     "secondary": {
@@ -36,30 +57,30 @@
     {
       "id": "home",
       "slug": "/",
-      "title": "OiCoi — Heldere oplossingen die direct werken",
-      "description": "Kernomschrijving van het aanbod, de doelgroep en het belangrijkste resultaat voor de klant.",
+      "title": "OiCoi — Hosting & webdesign studio",
+      "description": "OiCoi is een hosting- en webdesignstudio. Wij ontwerpen merksites en houden ze snel, veilig en online — van eerste schets tot managed hosting.",
       "sections": [
         {
           "type": "hero",
-          "heading": "Sterke hoofdtitel voor de klant",
-          "subheading": "Korte ondersteunende zin over wat de klant krijgt en waarom het relevant is.",
+          "heading": "Sites die blijven staan. Hosting die blijft draaien.",
+          "subheading": "OiCoi is een hosting- en webdesignstudio. Wij ontwerpen merksites, zetten ze live en houden ze snel, veilig en bereikbaar — zonder dat je drie leveranciers hoeft te bellen.",
           "ctaKey": "primary"
         },
         {
           "type": "highlights",
-          "heading": "Belangrijkste voordelen",
+          "heading": "Waarom OiCoi",
           "items": [
             {
-              "title": "Voordeel 1",
-              "body": "Korte, concrete toelichting op het eerste kernpunt."
+              "title": "Design + hosting uit één hand",
+              "body": "OiCoi levert het geheel: ontwerp, bouw, publicatie en beheer."
             },
             {
-              "title": "Voordeel 2",
-              "body": "Korte, concrete toelichting op het tweede kernpunt."
+              "title": "EU-servers · SSL · dagelijkse backup",
+              "body": "Snelle NVMe-omgevingen, gratis SSL, dagelijkse backups en monitoring."
             },
             {
-              "title": "Voordeel 3",
-              "body": "Korte, concrete toelichting op het derde kernpunt."
+              "title": "Direct contact met de maker",
+              "body": "Geen ticketmolen, wel iemand die de site kent."
             }
           ]
         }
@@ -69,12 +90,34 @@
       "id": "diensten",
       "slug": "/diensten",
       "title": "Diensten — OiCoi",
-      "description": "Overzicht van de belangrijkste diensten en werkwijze.",
+      "description": "Webdesign, hosting, onderhoud en domein & mail: alles wat een site nodig heeft, uit één hand.",
       "sections": [
         {
           "type": "page-header",
-          "heading": "Onze diensten",
-          "subheading": "Duidelijke opbouw die makkelijk te mappen is naar blokken, secties of componenten."
+          "heading": "Alles wat een site nodig heeft — minus de ruis.",
+          "subheading": "Geen losse offertes voor “even een WordPress-installatie” en daarna een andere partij voor hosting. OiCoi levert het geheel: ontwerp, bouw, publicatie en beheer."
+        },
+        {
+          "type": "highlights",
+          "heading": "Diensten",
+          "items": [
+            {
+              "title": "Webdesign",
+              "body": "Landingspagina’s, merksites en lichte shops. Typografie, ritme en conversie eerst — geen template dat overal hetzelfde oogt."
+            },
+            {
+              "title": "Hosting",
+              "body": "Snelle NVMe-omgevingen, gratis SSL, dagelijkse backups en monitoring. Jouw site blijft van ons tot hij van jou voelt: stabiel en stil."
+            },
+            {
+              "title": "Onderhoud",
+              "body": "Updates, kleine copywijzigingen, security-patches en een vast aanspreekpunt. Geen ticketmolen, wel iemand die de site kent."
+            },
+            {
+              "title": "Domein & mail",
+              "body": ".nl, .com en de rest van de familie, plus professionele mailboxen die niet in iemands Gmail-rommel verdwijnen."
+            }
+          ]
         }
       ]
     },
@@ -82,12 +125,34 @@
       "id": "over-ons",
       "slug": "/over-ons",
       "title": "Over ons — OiCoi",
-      "description": "Korte introductie van het team, de werkwijze en de achtergrond van het bedrijf.",
+      "description": "Een klein bureau. Een serieus platform. OiCoi OyKoy: eenvoud, snelheid en hosting die je niet hoeft te begrijpen om erop te vertrouwen.",
       "sections": [
         {
           "type": "page-header",
-          "heading": "Over ons",
-          "subheading": "Korte introductie van het team en de werkwijze."
+          "heading": "Een klein bureau. Een serieus platform.",
+          "subheading": "OiCoi OyKoy is een no-nonsense studio: we geloven in eenvoud, snelheid en werk dat je in één oogopslag snapt. Geen extra lagen, geen theater. Wel een site die verkoopt en hosting die je niet hoeft te begrijpen om erop te kunnen vertrouwen."
+        },
+        {
+          "type": "highlights",
+          "heading": "Waar OiCoi voor staat",
+          "items": [
+            {
+              "title": "1 partner",
+              "body": "voor site én server"
+            },
+            {
+              "title": "99,9%",
+              "body": "uptime als uitgangspunt"
+            },
+            {
+              "title": "< 2 s",
+              "body": "doel voor first contentful paint"
+            },
+            {
+              "title": "NL",
+              "body": "direct contact, geen callcenter"
+            }
+          ]
         }
       ]
     },
@@ -95,12 +160,12 @@
       "id": "contact",
       "slug": "/contact",
       "title": "Contact — OiCoi",
-      "description": "Neem direct contact op voor vragen of een vrijblijvend gesprek.",
+      "description": "Vertel wat je nodig hebt. Wij sturen een voorstel — persoonlijk, meestal binnen één werkdag.",
       "sections": [
         {
           "type": "contact-block",
-          "heading": "Direct contact",
-          "body": "Vul het formulier in of neem rechtstreeks contact op via de bekende kanalen."
+          "heading": "Vertel wat je nodig hebt. Wij sturen een voorstel.",
+          "body": "Geen automatische funnel. Je mailt of stuurt het formulier, wij reageren persoonlijk — meestal binnen één werkdag."
         }
       ]
     },
@@ -113,7 +178,7 @@
         {
           "type": "page-header",
           "heading": "Privacyverklaring",
-          "subheading": "Hoe wij omgaan met persoonsgegevens en welke rechten bezoekers hebben."
+          "subheading": "OiCoi OyKoy respecteert je privacy. We verzamelen enkel gegevens die nodig zijn om onze dienstverlening te leveren en te verbeteren, en delen deze nooit met derden zonder jouw toestemming."
         }
       ]
     }
